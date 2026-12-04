@@ -23,10 +23,17 @@ public class PaymentOperation {
         if (success) {
             res = "Успешно";
         } else {
-            res = "Отклонено: " + reason;
+            res = "Отклонено: " + reason.toLowerCase(java.util.Locale.ROOT);
         }
-        return type + ", сумма: " + id + " id " + sum + " руб., от: " + from
-                + ", кому: " + to + ", " + res;
+
+        String text = type + " " + id + " | Сумма: " + sum + " руб.";
+        if (from != -1) {
+            text += " | Со счёта: " + from;
+        }
+        if (to != -1) {
+            text += " | На счёт: " + to;
+        }
+        return text + " | " + res;
     }
 
     public boolean getSuccess() {
